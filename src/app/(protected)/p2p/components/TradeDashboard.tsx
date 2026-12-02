@@ -243,7 +243,10 @@ function TradeDashboardInner() {
 
     const { getUser, userFound } = useUsers();
     const { currentUser } = useUser();
-    const isVerified = currentUser?.kycStatus === "approved";
+    // TODO(KYC): Re-enable KYC gate when Didit/KYC validation is re-coupled.
+    // const isVerified = currentUser?.kycStatus === "approved";
+    void currentUser;
+    const isVerified = true;
 
     useEffect(() => {
         offers.forEach((offer) => {
