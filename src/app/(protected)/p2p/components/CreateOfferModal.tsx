@@ -59,11 +59,14 @@ export function CreateOfferModal({ onClose }: CloseModalProps) {
         e.preventDefault();
         if (isSubmitting) return;
 
-        // TODO(KYC): Re-enable KYC gate when Didit/KYC validation is re-coupled.
-        // if (!currentUser || currentUser.kycStatus !== "approved") {
-        //     alert("KYC verification required to publish offers.");
-        //     return;
-        // }
+        if (isKycGateEnabled() && (!currentUser || currentUser.kycStatus !== "approved")) {
+            alert("KYC verification required to publish offers.");
+            return;
+        }
+        if (!currentUser) {
+            alert("You must be logged in to create an offer.");
+            return;
+        }
 
         setIsSubmitting(true);
         try {

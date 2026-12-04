@@ -10,6 +10,7 @@ import { useOfferFilters } from "@/features/offer/hooks/useOfferFilters";
 import { useUsers } from "@/features/user/hooks/useUsers";
 import { useUser } from "@/features/user/presentation/context/UserContext";
 import { KycBanner } from "@/app/components/KycBanner";
+import { isKycGateEnabled } from "@/features/user/kyc-gate";
 import { useWalletBalance } from "@/features/wallet/presentation/hooks/useWalletBalance";
 import { Offer } from "@/features/offer/models/offer";
 import { OfferFilters } from "@/features/offer/components/OfferFilters";
@@ -243,10 +244,7 @@ function TradeDashboardInner() {
 
     const { getUser, userFound } = useUsers();
     const { currentUser } = useUser();
-    // TODO(KYC): Re-enable KYC gate when Didit/KYC validation is re-coupled.
-    // const isVerified = currentUser?.kycStatus === "approved";
-    void currentUser;
-    const isVerified = true;
+    const isVerified = !isKycGateEnabled() || currentUser?.kycStatus === "approved";
 
     useEffect(() => {
         offers.forEach((offer) => {
