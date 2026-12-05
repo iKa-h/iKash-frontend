@@ -51,6 +51,7 @@ jobs:
             --build-arg NEXT_PUBLIC_TRUSTLESS_WORK_API_KEY="${{ secrets.NEXT_PUBLIC_TRUSTLESS_WORK_API_KEY }}" \
             --build-arg NEXT_PUBLIC_USDC_ISSUER="${{ secrets.NEXT_PUBLIC_USDC_ISSUER }}" \
             --build-arg NEXT_PUBLIC_STELLAR_NETWORK="${{ secrets.NEXT_PUBLIC_STELLAR_NETWORK }}" \
+            --build-arg NEXT_PUBLIC_KYC_ENABLED="false" \
             -t ikash-frontend:ci .
 
   deploy:
@@ -104,6 +105,7 @@ jobs:
             --build-arg NEXT_PUBLIC_TRUSTLESS_WORK_API_KEY="${{ secrets.NEXT_PUBLIC_TRUSTLESS_WORK_API_KEY }}" \
             --build-arg NEXT_PUBLIC_USDC_ISSUER="${{ secrets.NEXT_PUBLIC_USDC_ISSUER }}" \
             --build-arg NEXT_PUBLIC_STELLAR_NETWORK="${{ secrets.NEXT_PUBLIC_STELLAR_NETWORK }}" \
+            --build-arg NEXT_PUBLIC_KYC_ENABLED="false" \
             -t $IMAGE .
           docker tag $IMAGE "${{ env.REGISTRY_URL }}/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.SERVICE_NAME }}:latest"
           echo "image=$IMAGE" >> $GITHUB_ENV

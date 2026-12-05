@@ -10,6 +10,7 @@ import { useOfferFilters } from "@/features/offer/hooks/useOfferFilters";
 import { useUsers } from "@/features/user/hooks/useUsers";
 import { useUser } from "@/features/user/presentation/context/UserContext";
 import { KycBanner } from "@/app/components/KycBanner";
+import { useKycEnforcement } from "@/features/feature-flags";
 import { useWalletBalance } from "@/features/wallet/presentation/hooks/useWalletBalance";
 import { Offer } from "@/features/offer/models/offer";
 import { OfferFilters } from "@/features/offer/components/OfferFilters";
@@ -243,7 +244,8 @@ function TradeDashboardInner() {
 
     const { getUser, userFound } = useUsers();
     const { currentUser } = useUser();
-    const isVerified = currentUser?.kycStatus === "approved";
+    const { isKycEnabled } = useKycEnforcement();
+    const isVerified = !isKycEnabled || currentUser?.kycStatus === "approved";
 
     useEffect(() => {
         offers.forEach((offer) => {

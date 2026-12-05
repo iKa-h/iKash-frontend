@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import { useUser } from "@/features/user/presentation/context/UserContext";
+import { useKycEnforcement } from "@/features/feature-flags";
 
 export function KycBanner() {
     const { currentUser } = useUser();
+    const { isKycEnabled } = useKycEnforcement();
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    if (!currentUser || currentUser.kycStatus === "approved") {
+    if (!isKycEnabled || !currentUser || currentUser.kycStatus === "approved") {
         return null;
     }
 
