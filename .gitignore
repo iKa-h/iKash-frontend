@@ -33,7 +33,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-.env.local
+!.env.example
 
 # vercel
 .vercel
@@ -45,6 +45,7 @@ next-env.d.ts
 certificates
 
 deploy.dev.ps1
+deploy.*.ps1
 
 # GenDD Agentic Governance (local CLI config; may contain secrets)
 .gendd-flow-gov/

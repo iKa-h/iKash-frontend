@@ -6,6 +6,7 @@ import usdcIcon from '../../../../../public/usdc.png';
 import { CloseModalProps } from '@/app/utils/closeModalProps';
 import { useOffers } from '@/features/offer/hooks/useOffers';
 import { useUser } from '@/features/user/presentation/context/UserContext';
+import { useKycEnforcement } from '@/features/feature-flags';
 import { useWallet, useWalletBalance } from '@/features/wallet';
 import { getRovingFocusIndex } from '@/utils/keyboardNavigation';
 
@@ -13,6 +14,7 @@ const offerTypeTabs = ["Buy", "Sell"] as const;
 
 export function CreateOfferModal({ onClose }: CloseModalProps) {
     const { currentUser } = useUser();
+    const { isKycEnabled } = useKycEnforcement();
     const { publicKey } = useWallet();
     const { balances } = useWalletBalance(publicKey);
 
@@ -59,12 +61,12 @@ export function CreateOfferModal({ onClose }: CloseModalProps) {
         e.preventDefault();
         if (isSubmitting) return;
 
-        if (isKycGateEnabled() && (!currentUser || currentUser.kycStatus !== "approved")) {
-            alert("KYC verification required to publish offers.");
-            return;
-        }
         if (!currentUser) {
             alert("You must be logged in to create an offer.");
+            return;
+        }
+        if (isKycEnabled && currentUser.kycStatus !== "approved") {
+            alert("KYC verification required to publish offers.");
             return;
         }
 

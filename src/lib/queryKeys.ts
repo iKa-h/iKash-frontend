@@ -25,5 +25,8 @@ export const queryKeys = {
     wallet: {
         balance: (publicKey: string | null) => ['wallet', 'balance', publicKey] as const,
         transactions: (publicKey: string | null) => ['wallet', 'transactions', publicKey] as const,
-    }
+    },
+    featureFlags: {
+        all: ['featureFlags'] as const,
+    },
 }

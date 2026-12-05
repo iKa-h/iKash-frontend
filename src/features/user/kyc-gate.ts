@@ -1,4 +1,4 @@
-﻿export function isKycGateEnabled(): boolean {
+export function isKycGateEnabled(): boolean {
   const explicit = process.env.NEXT_PUBLIC_KYC_ENABLED;
   if (explicit !== undefined && explicit !== "") {
     const normalized = explicit.trim().toLowerCase();

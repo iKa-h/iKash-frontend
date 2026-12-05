@@ -5,9 +5,11 @@ import { ShieldCheck, UserCheck, CheckCircle2, Clock3, Camera } from "lucide-rea
 import { useUser } from "@/features/user/presentation/context/UserContext";
 import { useUsers } from "@/features/user/hooks/useUsers";
 import { useNotifications } from "@/features/notifications";
+import { useKycEnforcement } from "@/features/feature-flags";
 
 export function ProfileTab() {
     const { currentUser } = useUser();
+    const { isKycEnabled } = useKycEnforcement();
     const { updateUser, uploadProfilePicture, checkAliasAvailable } = useUsers();
     const { notify } = useNotifications();
     const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -247,7 +249,7 @@ export function ProfileTab() {
 
     return (
         <div className="mx-auto w-full max-w-[1540px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-            <div className="grid gap-6 2xl:grid-cols-[minmax(0,1.6fr)_420px] xl:items-start">
+            <div className={isKycEnabled ? "grid gap-6 2xl:grid-cols-[minmax(0,1.6fr)_420px] xl:items-start" : "grid gap-6"}>
                 <section className="space-y-6">
                     <div className="overflow-hidden rounded-[22px] border border-[#1A1F26] bg-[linear-gradient(180deg,rgba(10,13,20,0.98)_0%,rgba(7,10,16,0.98)_100%)] shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
                         <div className="border-b border-[#1A1F26] px-5 py-5 sm:px-7 sm:py-6">
@@ -451,6 +453,7 @@ export function ProfileTab() {
                     </div>
                 </section>
 
+                {isKycEnabled && (
                 <aside className="xl:sticky xl:top-6">
                     <div className="overflow-hidden rounded-[22px] border border-[#1A1F26] bg-[linear-gradient(180deg,rgba(10,13,20,0.98)_0%,rgba(7,10,16,0.98)_100%)] shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
                         <div className="border-b border-[#1A1F26] px-5 py-5 sm:px-6 sm:py-6">
@@ -547,6 +550,7 @@ export function ProfileTab() {
                         )}
                     </div>
                 </aside>
+                )}
             </div>
         </div>
     );
