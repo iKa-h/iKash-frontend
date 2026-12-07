@@ -1,20 +1,56 @@
 @import "tailwindcss";
+@import "./landing/landing.css";
+
+/* ==========================================================================
+   iKash design system — global tokens & base styles
+   Standardized from the marketing design (C:\git\ikash-design) so the app
+   and the landing page share one palette, one radius scale and one font
+   stack: Plus Jakarta Sans (sans) · Space Grotesk (display) · JetBrains Mono
+   ========================================================================== */
 
 :root {
-  --background: #010308;
+  /* Brand palette */
+  --ik-lime: #bced09;
+  --ik-lime-glow: #d8ff24;
+  --ik-lime-mid: #90d325;
+  --ik-lime-dark: #467016;
+  --ik-obsidian: #010308;
+  --ik-surface: #080c14;
+  --ik-surface-alt: #0d131f;
+  --ik-border: rgba(255, 255, 255, 0.08);
+
+  /* Semantic aliases */
+  --background: var(--ik-obsidian);
   --foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Tailwind color utilities: bg-ik-lime, text-ik-obsidian, border-ik-border… */
+  --color-ik-lime: var(--ik-lime);
+  --color-ik-lime-glow: var(--ik-lime-glow);
+  --color-ik-lime-mid: var(--ik-lime-mid);
+  --color-ik-lime-dark: var(--ik-lime-dark);
+  --color-ik-obsidian: var(--ik-obsidian);
+  --color-ik-surface: var(--ik-surface);
+  --color-ik-surface-alt: var(--ik-surface-alt);
+
+  /* Font utilities: font-sans · font-display · font-mono */
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius utilities: rounded-card · rounded-panel · rounded-hero */
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --radius-hero: 48px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #010308;
+    --background: var(--ik-obsidian);
     --foreground: #ffffff;
   }
 }
@@ -22,7 +58,28 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--ik-lime);
+  color: var(--ik-obsidian);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ik-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: #172033;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ik-lime);
 }
 
 @keyframes toast-enter {

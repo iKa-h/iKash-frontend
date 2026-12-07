@@ -99,17 +99,14 @@ export default function RegisterWaitlistPage() {
 
       {/* Header */}
       <header className="w-full px-6 py-8 flex items-center justify-between z-10 relative max-w-7xl mx-auto">
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center group">
           <Image
-            src="/icono-ikash.svg"
-            alt="iKa$h Logo"
-            width={42}
-            height={42}
+            src="/ikashlogotipo.svg"
+            alt="Logo de ikash"
+            width={100}
+            height={45}
             className="group-hover:scale-105 transition-transform duration-300"
           />
-          <span className="text-2xl font-black tracking-tighter text-white">
-            iKa$h
-          </span>
         </Link>
         <Link href="/" className="text-sm font-bold text-gray-400 hover:text-white transition-colors">
           Return to Home

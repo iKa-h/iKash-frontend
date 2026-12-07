@@ -1,0 +1,109 @@
+/* ==========================================================================
+   FLOW BAND: full-width diagonal-cut cards with hover reveal
+   ========================================================================== */
+.flow-band {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.flow-card {
+  position: relative;
+  padding: 36px 28px;
+  background: linear-gradient(145deg, rgba(13, 19, 31, 0.90), rgba(4, 7, 13, 0.95));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition:
+    flex 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.45s ease;
+}
+
+.flow-card:last-child {
+  border-bottom: none;
+}
+
+.flow-card-num {
+  font-family: var(--font-grotesk), "Space Grotesk", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1;
+  color: rgba(188, 237, 9, 0.32);
+  transition: color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flow-card:hover .flow-card-num,
+.flow-card:focus-within .flow-card-num {
+  color: #BCED09;
+  transform: translateX(4px);
+}
+
+@media (min-width: 1024px) {
+  .flow-band {
+    --cut: 58px;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 290px;
+  }
+
+  .flow-card {
+    flex: 1 1 0%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 44px;
+    border-bottom: none;
+  }
+
+  .flow-card:nth-child(1) {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+    padding-right: calc(var(--cut) + 32px);
+  }
+
+  .flow-card:nth-child(2) {
+    clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+    margin-left: calc(var(--cut) * -1 + 2px);
+    padding-left: calc(var(--cut) + 32px);
+    padding-right: calc(var(--cut) + 32px);
+  }
+
+  .flow-card:nth-child(3) {
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+    margin-left: calc(var(--cut) * -1 + 2px);
+    padding-left: calc(var(--cut) + 32px);
+  }
+
+  .flow-band:hover .flow-card {
+    flex: 0.84 1 0%;
+    opacity: 0.72;
+  }
+
+  .flow-band .flow-card:hover,
+  .flow-band .flow-card:focus-within {
+    flex: 1.52 1 0%;
+    opacity: 1;
+    background: linear-gradient(135deg, rgba(188, 237, 9, 0.14), rgba(8, 12, 20, 0.96) 62%);
+  }
+
+  .flow-card-reveal {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(12px);
+    transition:
+      max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .flow-card:hover .flow-card-reveal,
+  .flow-card:focus-within .flow-card-reveal {
+    max-height: 150px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

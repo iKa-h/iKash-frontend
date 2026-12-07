@@ -1,0 +1,178 @@
+/* ==========================================================================
+   CLEAN FINANCE POLYGON CAROUSEL (left-docked, diagonal-stepped tabs)
+   ========================================================================== */
+.clean-carousel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.clean-slide {
+  position: relative;
+  text-align: left;
+  background: linear-gradient(135deg, rgba(13, 19, 31, 0.92), rgba(5, 8, 15, 0.96));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition:
+    flex 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.4s ease;
+}
+
+.clean-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.clean-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #90D325, #BCED09, #D8FF24);
+  box-shadow: 0 0 12px rgba(188, 237, 9, 0.85);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.clean-slide.is-open {
+  background: linear-gradient(125deg, rgba(188, 237, 9, 0.11), rgba(8, 12, 20, 0.96) 55%);
+}
+
+.clean-slide-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50%;
+  align-items: stretch;
+  gap: 0;
+  height: 100%;
+  padding: 0;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.clean-slide.is-open .clean-slide-content {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.clean-slide-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 24px 28px 44px;
+}
+
+.clean-slide-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.clean-slide-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to right, rgba(8, 12, 20, 0.85) 0%, rgba(8, 12, 20, 0.15) 34%, transparent 65%);
+  pointer-events: none;
+}
+
+.clean-slide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.clean-slide-stub {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.clean-slide.is-open .clean-slide-stub {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .clean-carousel {
+    flex-direction: row;
+    align-items: stretch;
+    width: 70vw;
+    height: clamp(330px, 44vh, 430px);
+  }
+
+  .clean-slide {
+    flex: 0.65 1 0%;
+    min-width: 82px;
+  }
+
+  .clean-slide.is-open {
+    flex: 4.8 1 0%;
+  }
+
+  /* Stepped diagonal cut matching the hand-drawn polygon sketch */
+  .clean-slide:nth-child(1) {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 48%, calc(100% - 12px) 48%, calc(100% - 38px) 100%, 0 100%);
+  }
+
+  .clean-slide:nth-child(2) {
+    clip-path: polygon(38px 0, 100% 0, calc(100% - 26px) 48%, calc(100% - 12px) 48%, calc(100% - 38px) 100%, 0 100%, 28px 48%, 14px 48%);
+    margin-left: -36px;
+  }
+
+  .clean-slide:nth-child(3) {
+    clip-path: polygon(38px 0, 100% 0, calc(100% - 26px) 48%, calc(100% - 12px) 48%, calc(100% - 38px) 100%, 0 100%, 28px 48%, 14px 48%);
+    margin-left: -36px;
+  }
+
+  .clean-slide:nth-child(2) .clean-slide-copy,
+  .clean-slide:nth-child(3) .clean-slide-copy {
+    padding-left: 68px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .clean-slide {
+    min-height: 68px;
+  }
+  .clean-slide.is-open {
+    min-height: 300px;
+  }
+  .clean-slide-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clean-slide-copy {
+    padding: 18px 20px;
+  }
+  .clean-slide-thumb {
+    height: 170px;
+  }
+  .clean-slide-stub {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 18px 22px;
+  }
+}

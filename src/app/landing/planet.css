@@ -1,0 +1,17 @@
+/* ==========================================================================
+   FIXED PLANET STAGE: the globe detaches from the hero processor on scroll
+   ========================================================================== */
+#globe-anchor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+#globe-anchor.is-ready {
+  opacity: 1;
+  transition: opacity 0.6s ease-out;
+}

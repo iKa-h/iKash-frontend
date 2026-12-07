@@ -1,0 +1,15 @@
+/*
+ * iKash landing page — additional stylesheets.
+ * Ported 1:1 from the standalone design (C:\git\ikash-design\index.html).
+ * Imported once from src/app/globals.css, after Tailwind, so these rules
+ * stay unlayered and win over utilities exactly like the design does.
+ */
+@import "./surfaces.css";
+@import "./hero.css";
+@import "./planet.css";
+@import "./features.css";
+@import "./flow.css";
+@import "./clean.css";
+@import "./corridors.css";
+@import "./architecture.css";
+@import "./fallback.css";
