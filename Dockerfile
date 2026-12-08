@@ -3,6 +3,12 @@ FROM node:22-slim AS builder
 
 WORKDIR /usr/src/app
 
+# pnpm cambia a la versión declarada en package.json "packageManager" descargando
+# el binario @pnpm/exe, que necesita libatomic (no incluido en node:22-slim)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Instalar pnpm globalmente
 RUN npm install -g pnpm
 
@@ -39,6 +45,11 @@ FROM node:22-slim AS runner
 WORKDIR /usr/src/app
 
 ENV NODE_ENV=production
+
+# Mismo motivo que en la etapa builder: @pnpm/exe necesita libatomic
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
 
 # Instalar pnpm globalmente
 RUN npm install -g pnpm
