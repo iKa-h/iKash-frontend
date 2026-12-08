@@ -22,9 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Version comes from package.json "packageManager"; passing a `version`
+      # here too makes the action fail with "Multiple versions of pnpm specified".
       - uses: pnpm/action-setup@v4
-        with:
-          version: latest
 
       - uses: actions/setup-node@v5
         with:
@@ -41,9 +41,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Version comes from package.json "packageManager"; passing a `version`
+      # here too makes the action fail with "Multiple versions of pnpm specified".
       - uses: pnpm/action-setup@v4
-        with:
-          version: latest
 
       - uses: actions/setup-node@v5
         with:
@@ -99,9 +99,9 @@ jobs:
 
       - uses: google-github-actions/setup-gcloud@v3
 
+      # Version comes from package.json "packageManager"; passing a `version`
+      # here too makes the action fail with "Multiple versions of pnpm specified".
       - uses: pnpm/action-setup@v4
-        with:
-          version: latest
 
       - uses: actions/setup-node@v5
         with:
