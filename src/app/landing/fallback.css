@@ -1,0 +1,16 @@
+/*
+ * Safety net for the scroll choreography: several sections start at
+ * `opacity: 0` and are revealed by the ported design script. If that script
+ * fails to run (blocked CDN, runtime error), reveal everything instead of
+ * leaving an invisible page.
+ */
+.landing-choreo-failed .feature-slide,
+.landing-choreo-failed .feature-dots,
+.landing-choreo-failed #flow-header,
+.landing-choreo-failed .flow-card,
+.landing-choreo-failed [data-clean-parallax],
+.landing-choreo-failed .clean-slide,
+.landing-choreo-failed [data-corridors-fade],
+.landing-choreo-failed #arch-title {
+  opacity: 1 !important;
+}

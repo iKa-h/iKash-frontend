@@ -1,0 +1,47 @@
+/* ==========================================================================
+   FLAWLESS ARCHITECTURE: star-lit nodes & curved trajectory
+   ========================================================================== */
+.arch-node {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 12, 20, 0.85);
+  flex-shrink: 0;
+  transition: border-color 0.45s ease, background 0.45s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-node::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.45s ease;
+}
+
+.arch-node.is-lit {
+  border-color: #D8FF24;
+  background: rgba(188, 237, 9, 0.25);
+  transform: scale(1.28);
+  box-shadow:
+    0 0 0 8px rgba(188, 237, 9, 0.14),
+    0 0 28px rgba(188, 237, 9, 0.85),
+    0 0 54px rgba(216, 255, 36, 0.45);
+}
+
+.arch-node.is-lit::after {
+  background: #D8FF24;
+}
+
+.arch-copy {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-copy.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}

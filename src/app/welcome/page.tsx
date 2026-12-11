@@ -3,209 +3,25 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Handshake,
-  TrendingUp,
-  Rocket,
-  Share2,
-  Globe,
-  ArrowRight,
-} from "lucide-react";
+import { Globe, Share2, ArrowRight } from "lucide-react";
 import { Navbar } from "./components/Navbar";
 import { useWalletContext } from "../../features/wallet/presentation/context/WalletContext";
 import { useWalletAvailability } from "../../features/wallet/presentation/hooks/useWalletAvailability";
 import { walletOptions } from "../../features/wallet/config/wallet-options";
 import { useRouter } from "next/navigation";
 import { useFocusTrap } from "../hooks/useFocusTrap";
-
-// --- CUSTOM INTERACTIVE PLANET PARTICLES CANVAS (HERO) ---
-function PlanetParticles() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationFrameId: number;
-    let width = canvas.offsetWidth;
-    let height = canvas.offsetHeight;
-
-    canvas.width = width;
-    canvas.height = height;
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.offsetWidth;
-      height = canvas.offsetHeight;
-      canvas.width = width;
-      canvas.height = height;
-    };
-    window.addEventListener("resize", handleResize);
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouseRef.current = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      };
-    };
-
-    const handleMouseLeave = () => {
-      mouseRef.current = { x: -1000, y: -1000 };
-    };
-
-    canvas.addEventListener("mousemove", handleMouseMove);
-    canvas.addEventListener("mouseleave", handleMouseLeave);
-
-    interface Particle {
-      angle: number;
-      orbitRadiusX: number;
-      orbitRadiusY: number;
-      speed: number;
-      size: number;
-      alpha: number;
-      fadeSpeed: number;
-      isFadingIn: boolean;
-      life: number;
-      maxLife: number;
-      tilt: number;
-      repelX: number;
-      repelY: number;
-    }
-
-    const particles: Particle[] = [];
-    const maxParticles = 30;
-
-    function createParticle(isInitial = false): Particle {
-      const angle = Math.random() * Math.PI * 2;
-      const orbitRadiusX = 180 + Math.random() * 120; // 160px to 310px
-      const orbitRadiusY = orbitRadiusX * 0.45;
-      const maxLife = 100 + Math.random() * 150;
-
-      return {
-        angle,
-        orbitRadiusX,
-        orbitRadiusY,
-        speed: (0.003 + Math.random() * 0.005) * (Math.random() > 0.5 ? 1 : -1),
-        size: 1.5 + Math.random() * 2.5,
-        alpha: isInitial ? Math.random() * 0.7 : 0,
-        fadeSpeed: 0.01 + Math.random() * 0.02,
-        isFadingIn: !isInitial,
-        life: isInitial ? Math.floor(Math.random() * maxLife) : 0,
-        maxLife,
-        tilt: -0.25,
-        repelX: 0,
-        repelY: 0,
-      };
-    }
-
-    for (let i = 0; i < maxParticles; i++) {
-      particles.push(createParticle(true));
-    }
-
-    const cxRef = () => 440;
-    const cyRef = () => height / 2 - 120;
-
-    const animate = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = cxRef();
-      const cy = cyRef();
-      const mouse = mouseRef.current;
-
-      particles.forEach((p, idx) => {
-        p.angle += p.speed;
-
-        const baseX = Math.cos(p.angle) * p.orbitRadiusX;
-        const baseY = Math.sin(p.angle) * p.orbitRadiusY;
-
-        const cosTilt = Math.cos(p.tilt);
-        const sinTilt = Math.sin(p.tilt);
-
-        const targetX = cx + (baseX * cosTilt - baseY * sinTilt);
-        const targetY = cy + (baseX * sinTilt + baseY * cosTilt);
-
-        const dx = targetX + p.repelX - mouse.x;
-        const dy = targetY + p.repelY - mouse.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const repelRadius = 90;
-
-        if (dist < repelRadius) {
-          const force = (repelRadius - dist) / repelRadius;
-          const repelAngle = Math.atan2(dy, dx);
-          const targetRepelX = Math.cos(repelAngle) * 35 * force;
-          const targetRepelY = Math.sin(repelAngle) * 35 * force;
-
-          p.repelX += (targetRepelX - p.repelX) * 0.15;
-          p.repelY += (targetRepelY - p.repelY) * 0.15;
-        } else {
-          p.repelX *= 0.92;
-          p.repelY *= 0.92;
-        }
-
-        const finalX = targetX + p.repelX;
-        const finalY = targetY + p.repelY;
-
-        p.life++;
-        if (p.isFadingIn) {
-          p.alpha += p.fadeSpeed;
-          if (p.alpha >= 0.8) {
-            p.alpha = 0.8;
-            p.isFadingIn = false;
-          }
-        } else if (p.life > p.maxLife - 30) {
-          p.alpha -= p.fadeSpeed;
-          if (p.alpha <= 0) {
-            p.alpha = 0;
-          }
-        }
-
-        if (p.life >= p.maxLife || p.alpha <= 0) {
-          particles[idx] = createParticle(false);
-          return;
-        }
-
-        ctx.beginPath();
-        ctx.arc(finalX, finalY, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(188, 237, 9, ${p.alpha})`;
-
-        if (p.size > 2.5) {
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = "#BCED09";
-        } else {
-          ctx.shadowBlur = 0;
-        }
-
-        ctx.fill();
-      });
-
-      ctx.shadowBlur = 0;
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animate();
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (canvas) {
-        canvas.removeEventListener("mousemove", handleMouseMove);
-        canvas.removeEventListener("mouseleave", handleMouseLeave);
-      }
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full z-20 pointer-events-none"
-    />
-  );
-}
+import { LandingBackdrop } from "./sections/LandingBackdrop";
+import { HeroSection } from "./sections/HeroSection";
+import {
+  PlanetTravelStage,
+  PlanetHorizonStage,
+} from "./sections/PlanetStages";
+import { FeaturesSection } from "./sections/FeaturesSection";
+import { FlowSection } from "./sections/FlowSection";
+import { CleanLiquiditySection } from "./sections/CleanLiquiditySection";
+import { CorridorsSection } from "./sections/CorridorsSection";
+import { ArchitectureSection } from "./sections/ArchitectureSection";
+import { LandingChoreography } from "./choreography/LandingChoreography";
 
 // --- INTERACTIVE CTA STAR CANVAS COMPONENT ---
 interface Star {
@@ -813,138 +629,39 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#010308] text-white flex flex-col font-sans overflow-x-hidden selection:bg-[#BCED09] selection:text-[#010308]">
+    <div className="landing-root min-h-screen bg-[#010308] text-white flex flex-col font-sans overflow-x-clip selection:bg-[#BCED09] selection:text-[#010308]">
       <Navbar onConnectClick={handleConnectWallet} />
 
+      {/* Fixed layers: starfield, holographic globe, orbital particles */}
+      <LandingBackdrop />
+
       <main className="flex-1">
-        {/* --- HERO SECTION --- */}
-        <section className="relative w-full min-h-[920px] pt-12 md:pt-20 flex items-center justify-center bg-[radial-gradient(113.24%_213.1%_at_100%_0%,_rgba(188,237,9,0.15)_0%,_rgba(188,237,9,0)_40%),_radial-gradient(113.24%_213.1%_at_0%_100%,_rgba(188,237,9,0.05)_0%,_rgba(188,237,9,0)_40%)] border-b border-[#ffffff05]">
-        {/* Background Image & Rectangular Left Overlay */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none">
-          <Image
-            src="/hero.png"
-            alt="Hero Background"
-            fill
-            priority
-            className="object-cover opacity-85 object-center"
-          />
-          {/* Linear fade from solid black/dark on left to transparent on right to ensure readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#010308] via-[#010308]/90 to-transparent md:w-[65%]" />
-        </div>
+        {/* --- 1. HERO: processor background + typography (design 1:1) --- */}
+        <HeroSection onConnect={handleConnectWallet} />
 
-        <div className="absolute max-w-7xl w-full px-4 py-16 md:px-8 items-center z-20">
-          {/* Hero Left Content */}
-          <div className="flex-1 flex flex-col items-start max-w-[580px] space-y-8 animate-[fadeInUp_0.8s_ease-out_forwards]">
-            {/* Live Badge */}
-            <div className="flex items-center gap-2.5 px-3 py-1.5 bg-[#BCED09]/10 border border-[#BCED09]/30 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-[#BCED09] animate-pulse" />
-              <span className="text-[11px] font-bold uppercase tracking-[1.5px] text-[#BCED09]">
-                Stellar Network Live
-              </span>
-            </div>
+        {/* --- Scroll room for the planet choreography (hero to features) --- */}
+        <PlanetTravelStage />
 
-            {/* Main Title */}
-            <h1 className="text-5xl md:text-7xl font-black leading-[1.05] tracking-[-1.5px]">
-              The Future of <br />
-              <span className="text-[#BCED09] drop-shadow-[0_0_20px_rgba(188,237,9,0.2)]">
-                DeFi
-              </span>
-            </h1>
+        {/* --- 2. FEATURES: three scroll-driven slides + animated polygons --- */}
+        <FeaturesSection onConnect={handleConnectWallet} />
 
-            {/* Subtitle Description */}
-            <p className="text-gray-300 text-lg md:text-xl font-normal leading-relaxed max-w-[500px]">
-              Sleek. Secure. Stellar. Experience the next generation of premium
-              decentralized finance and luxury wealth management.
-            </p>
+        {/* --- Planet curves down into the bottom arc --- */}
+        <PlanetHorizonStage />
 
-            {/* CTA Button */}
-            <button
-              onClick={handleConnectWallet}
-              className="relative px-8 py-4 bg-[#BCED09] text-[#010308] font-bold text-lg rounded-xl shadow-[0_10px_15px_-3px_rgba(188,237,9,0.3),_0_4px_6px_-4px_rgba(188,237,9,0.3)] hover:bg-[#a6d107] hover:scale-[1.02] active:scale-95 hover:shadow-[0_15px_25px_-5px_rgba(188,237,9,0.4)] transition-all duration-300 cursor-pointer"
-            >
-              Connect Stellar Wallet
-            </button>
-          </div>
-        </div>
-        <div className="w-full mx-auto p-0 flex items-center justify-end relative z-10">
-          <div className="flex-1 h-full"></div>
-          {/* Hero Right Planet Interactive Canvas Column */}
-          <div className="flex-1 w-full h-[600px] aspect-auto relative flex items-center justify-center">
-            {/* Interactive Particle Overlay */}
-            <PlanetParticles />
+        {/* --- 3. FLOW: diagonal band once the planet parks at the bottom --- */}
+        <FlowSection />
 
-            {/* Placeholder container matching cover dimensions just in case, but keep it transparent to let background show */}
-            <div className="w-full h-full absolute" />
-          </div>
-        </div>
-      </section>
+        {/* --- 4. CLEAN LIQUIDITY: wheel-driven polygon carousel --- */}
+        <CleanLiquiditySection />
 
-      {/* --- PREMIUM ECOSYSTEM (PROPERTIES) SECTION --- */}
-      <section className="py-28 md:py-40 bg-[#010308] max-w-7xl w-full mx-auto px-4 md:px-8">
-        <div className="flex flex-col items-center text-center space-y-6 mb-20">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight">
-            Premium Ecosystem
-          </h2>
-          <p className="text-gray-400 text-base md:text-lg max-w-2xl font-light leading-relaxed">
-            Designed for high-impact wealth management on the Stellar network
-            with advanced intelligence tools.
-          </p>
-        </div>
+        {/* --- 5. CORRIDORS: holographic USDC coin + meteors --- */}
+        <CorridorsSection />
 
-        {/* 3 Interactive Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: P2P Marketplace */}
-          <div className="group bg-[#18181b]/35 border border-[#ffffff05] rounded-3xl p-8 md:p-10 flex flex-col items-start gap-6 hover:scale-[1.04] hover:border-[#BCED09] hover:bg-[#18181b]/60 hover:shadow-[0_0_25px_rgba(188,237,9,0.1)] transition-all duration-300 cursor-pointer">
-            <div className="w-16 h-16 rounded-2xl bg-[#BCED09]/10 border border-[#BCED09]/20 flex items-center justify-center text-[#BCED09] group-hover:bg-[#BCED09] group-hover:text-[#010308] group-hover:shadow-[0_0_15px_rgba(188,237,9,0.3)] transition-all duration-300">
-              <Handshake className="w-8 h-8" />
-            </div>
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-white group-hover:text-[#BCED09] transition-colors duration-300">
-                P2P Marketplace
-              </h3>
-              <p className="text-gray-400 group-hover:text-gray-300 text-[15px] font-light leading-relaxed transition-colors duration-300">
-                Decentralized trading directly with others in a secure,
-                non-custodial environment. Zero middleman, maximum efficiency.
-              </p>
-            </div>
-          </div>
+        {/* --- 6. FLAWLESS ARCHITECTURE: star trajectory + lit nodes --- */}
+        <ArchitectureSection />
 
-          {/* Card 2: Transaction Intelligence */}
-          <div className="group bg-[#18181b]/35 border border-[#ffffff05] rounded-3xl p-8 md:p-10 flex flex-col items-start gap-6 hover:scale-[1.04] hover:border-[#BCED09] hover:bg-[#18181b]/60 hover:shadow-[0_0_25px_rgba(188,237,9,0.1)] transition-all duration-300 cursor-pointer">
-            <div className="w-16 h-16 rounded-2xl bg-[#BCED09]/10 border border-[#BCED09]/20 flex items-center justify-center text-[#BCED09] group-hover:bg-[#BCED09] group-hover:text-[#010308] group-hover:shadow-[0_0_15px_rgba(188,237,9,0.3)] transition-all duration-300">
-              <TrendingUp className="w-8 h-8" />
-            </div>
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-white group-hover:text-[#BCED09] transition-colors duration-300">
-                Transaction Intelligence
-              </h3>
-              <p className="text-gray-400 group-hover:text-gray-300 text-[15px] font-light leading-relaxed transition-colors duration-300">
-                Real-time tracking and professional financial analytics. Deep
-                insights into your portfolio&apos;s performance and market trends.
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3: Stellar Native */}
-          <div className="group bg-[#18181b]/35 border border-[#ffffff05] rounded-3xl p-8 md:p-10 flex flex-col items-start gap-6 hover:scale-[1.04] hover:border-[#BCED09] hover:bg-[#18181b]/60 hover:shadow-[0_0_25px_rgba(188,237,9,0.1)] transition-all duration-300 cursor-pointer">
-            <div className="w-16 h-16 rounded-2xl bg-[#BCED09]/10 border border-[#BCED09]/20 flex items-center justify-center text-[#BCED09] group-hover:bg-[#BCED09] group-hover:text-[#010308] group-hover:shadow-[0_0_15px_rgba(188,237,9,0.3)] transition-all duration-300">
-              <Rocket className="w-8 h-8" />
-            </div>
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-white group-hover:text-[#BCED09] transition-colors duration-300">
-                Stellar Native
-              </h3>
-              <p className="text-gray-400 group-hover:text-gray-300 text-[15px] font-light leading-relaxed transition-colors duration-300">
-                Specialized money management built specifically for the Stellar
-                network&apos;s speed and low transaction costs.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* --- CTA SECTION (Extracted to Standalone Component) --- */}
-      <CallToActionSection handleConnectWallet={handleConnectWallet} />
+        {/* --- CTA SECTION (Extracted to Standalone Component) --- */}
+        <CallToActionSection handleConnectWallet={handleConnectWallet} />
       </main>
 
       {/* --- FOOTER SECTION --- */}
@@ -1042,6 +759,9 @@ export default function HomePage() {
         isOpen={isConnectModalOpen}
         onClose={() => setIsConnectModalOpen(false)}
       />
+
+      {/* Ported scroll choreography: planet, parallax, carousels, star paths */}
+      <LandingChoreography />
     </div>
   );
 }
